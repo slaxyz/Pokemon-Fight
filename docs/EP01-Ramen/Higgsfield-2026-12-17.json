@@ -1,0 +1,44 @@
+{
+  "episode": "Don't Touch My Ramen!",
+  "model": "kling_4_5_preview",
+  "prompt_mode": "director",
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "credits_estimate": 250,
+  "clips": [
+    {
+      "clip": 1,
+      "higgsfield_job_id": "ce8c2ce1-5126-4a6d-9cd8-aec6eb911f03",
+      "duration_seconds": 20,
+      "refs": [
+        "Nao"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "clip": 2,
+      "higgsfield_job_id": "4721e8f0-3b0d-462a-9ee1-cec7ce30ca0d",
+      "duration_seconds": 20,
+      "refs": [
+        "Nao"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "clip": 3,
+      "higgsfield_job_id": "6bbe4b0d-a310-4252-bd28-885fe8f93ddf",
+      "duration_seconds": 45,
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "clip": 4,
+      "higgsfield_job_id": "8c1534dc-1953-40a0-8468-48356d0668a6",
+      "duration_seconds": 15,
+      "refs": [
+        "Nao"
+      ],
+      "status": "in_progress"
+    }
+  ]
+}

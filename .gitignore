@@ -6,3 +6,11 @@
 .env.*
 .DS_Store
 Thumbs.db
+
+# Exports de diffusion EN / FR
+!/Videos/EP01-Ramen/03-Assemblages/EP01-Ramen-V2-EN-FR.mp4
+!/Videos/EP02-Say-Cheese/03-Assemblage/EP02-Say-Cheese-V2-EN-FR.mp4
+
+# Copies temporaires et liens directs des rushes
+/library-read-*/
+/docs/EP01-Ramen/V2/Higgsfield-V2.json

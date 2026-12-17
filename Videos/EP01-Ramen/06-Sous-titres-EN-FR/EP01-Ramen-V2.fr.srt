@@ -1,0 +1,55 @@
+1
+00:00:05,250 --> 00:00:07,167
+Tu gardes l’œuf pour la fin ?
+
+2
+00:00:08,083 --> 00:00:09,375
+Oh ! Ton œuf !
+
+3
+00:00:11,958 --> 00:00:13,333
+Attends, Kaiminus !
+
+4
+00:00:21,833 --> 00:00:23,583
+Hé ! Regarde où tu vises !
+
+5
+00:00:25,250 --> 00:00:26,833
+Un Goélise lui a piqué son œuf…
+
+6
+00:00:26,958 --> 00:00:28,833
+Même un Goélise, tu le rates ?
+
+7
+00:00:30,417 --> 00:00:32,333
+Alors, affronte mon Machopeur !
+
+8
+00:00:32,625 --> 00:00:34,833
+Si tu gagnes, l’œuf est à toi.
+
+9
+00:00:37,375 --> 00:00:38,708
+Pour un œuf ?
+
+10
+00:01:06,208 --> 00:01:07,375
+Hydroqueue !
+
+11
+00:01:27,583 --> 00:01:28,958
+T’as gagné.
+
+12
+00:01:29,292 --> 00:01:31,292
+Tiens, ton œuf, comme promis.
+
+13
+00:01:32,250 --> 00:01:33,917
+Cette fois, mange-le vite !
+
+14
+00:01:38,458 --> 00:01:40,250
+Encore moi ?!

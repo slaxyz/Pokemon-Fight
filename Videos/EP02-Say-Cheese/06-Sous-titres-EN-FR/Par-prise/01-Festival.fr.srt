@@ -1,0 +1,19 @@
+1
+00:00:01,375 --> 00:00:03,333
+Hé ! Mange pas le bâton !
+
+2
+00:00:04,125 --> 00:00:06,000
+Petit gourmand, va !
+
+3
+00:00:06,458 --> 00:00:08,208
+Encore une ? Même pas en rêve !
+
+4
+00:00:09,625 --> 00:00:11,292
+Hé, regarde là-haut !
+
+5
+00:00:14,917 --> 00:00:16,750
+On envoie une photo à maman ?

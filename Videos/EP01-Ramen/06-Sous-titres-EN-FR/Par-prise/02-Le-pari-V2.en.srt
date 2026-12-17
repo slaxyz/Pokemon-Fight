@@ -1,0 +1,23 @@
+1
+00:00:01,583 --> 00:00:03,333
+Hey! Watch where you’re aiming!
+
+2
+00:00:05,000 --> 00:00:06,583
+A Wingull stole his egg...
+
+3
+00:00:06,708 --> 00:00:08,583
+You can’t even hit a Wingull?
+
+4
+00:00:10,167 --> 00:00:12,083
+Then take on my Machoke!
+
+5
+00:00:12,375 --> 00:00:14,583
+Beat him and the egg’s yours.
+
+6
+00:00:17,125 --> 00:00:18,458
+For one egg?

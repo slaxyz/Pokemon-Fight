@@ -1,0 +1,148 @@
+{
+  "episode": "EP02 · Say Cheese!",
+  "date": "2026-12-17",
+  "version": 2,
+  "model": "kling_4_5_preview",
+  "mode": "director",
+  "resolution": "1080p",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "reference": "Images/exec-88094c20-9256-4ab6-ba08-4c4533ef9db5.png",
+  "prompts": "EP02-Say-Cheese-ZH.md",
+  "clips": [
+    {
+      "clip": "01",
+      "job_id": "4fee81cd-ef5a-4d84-9ffd-4cf2365cd2db",
+      "status": "completed",
+      "credits": 50,
+      "refs": [
+        "Nao"
+      ],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/01-Festival.mp4",
+      "in_montage": true
+    },
+    {
+      "clip": "02",
+      "job_id": "5b17d6b9-365d-4684-9e26-209243f55905",
+      "status": "completed",
+      "credits": 50,
+      "refs": [
+        "Nao"
+      ],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/02-Photos.mp4",
+      "in_montage": true
+    },
+    {
+      "clip": "03",
+      "job_id": "d449377d-fc50-4461-a56c-4c098e25f4ba",
+      "status": "completed",
+      "credits": 25,
+      "refs": [
+        "Nao"
+      ],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/03-Reveil.mp4",
+      "in_montage": true
+    },
+    {
+      "clip": "04",
+      "job_id": "91f70486-2a1b-460b-950d-e3707937e02f",
+      "status": "completed",
+      "credits": 112.5,
+      "refs": [],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/04-Combat.mp4",
+      "in_montage": true
+    },
+    {
+      "clip": "05 V1",
+      "job_id": "08e5f380-7f56-413c-b238-b72d156d371a",
+      "status": "completed",
+      "credits": 50,
+      "refs": [
+        "Nao"
+      ],
+      "file": "Videos/EP02-Say-Cheese/05-Alternatives/05-Ensemble-V1.mp4",
+      "in_montage": false
+    },
+    {
+      "clip": "05A",
+      "job_id": "e8b24874-720e-4678-ab1f-973169e1daba",
+      "status": "completed",
+      "credits": 32.5,
+      "refs": [
+        "Nao"
+      ],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/05A-Invitation-V2.mp4",
+      "in_montage": true
+    },
+    {
+      "clip": "05B",
+      "job_id": "9a3a45bc-468c-4029-8b5b-7b0ea679eaba",
+      "status": "completed",
+      "credits": 17.5,
+      "refs": [],
+      "file": "Videos/EP02-Say-Cheese/01-Prises/05B-Oreilles-V2.mp4",
+      "in_montage": true
+    }
+  ],
+  "photos": [
+    {
+      "photo": 1,
+      "job_id": "bdf8e248-f785-440d-8a1e-a82020a798ec",
+      "file": "Videos/EP02-Say-Cheese/02-Photos/01-Surprise.png"
+    },
+    {
+      "photo": 2,
+      "job_id": "9469ea35-bf3d-4ffb-a274-3e077ec9e9ba",
+      "file": "Videos/EP02-Say-Cheese/02-Photos/02-Joues.png"
+    },
+    {
+      "photo": 3,
+      "job_id": "05cc5047-b87e-45fb-9081-9f31ee830dde",
+      "file": "Videos/EP02-Say-Cheese/02-Photos/03-Gros-plan.png"
+    },
+    {
+      "photo": 4,
+      "job_id": "81be8c44-485b-44ba-85c2-ec13313f6dfd",
+      "file": "Videos/EP02-Say-Cheese/02-Photos/04-Famille.png"
+    }
+  ],
+  "timeline": {
+    "frames": 2539,
+    "photos": [
+      [
+        519,
+        547
+      ],
+      [
+        651,
+        673
+      ],
+      [
+        747,
+        765
+      ],
+      [
+        2362,
+        2398
+      ]
+    ],
+    "offset": {
+      "0": 0,
+      "1": 451,
+      "2": 925,
+      "3": 1145,
+      "4": 2038,
+      "5": 2370
+    },
+    "end": [
+      451,
+      474,
+      220,
+      893,
+      332,
+      169
+    ]
+  },
+  "montage": "Videos/EP02-Say-Cheese/03-Assemblage/EP02-Say-Cheese-V2.mp4",
+  "ending": "Videos/EP02-Say-Cheese/03-Assemblage/05-Finale-V2.mp4"
+}
