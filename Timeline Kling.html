@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue Kling · Timeline</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#181c22;--line:#313640;--muted:#a6aebc;--red:#ff6470;--gold:#ffda8b;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f6f9}
+main{width:min(1440px,100%);margin:auto;padding:28px 32px}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.035em}
+h2{font-size:16px}
+small,.meta{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,325px);gap:18px;align-items:start}
+.player,.review{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+video{display:block;width:100%;aspect-ratio:16/9;background:#08090b;cursor:pointer}
+.controls{padding:14px 16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button,input,label{font:inherit}
+button,.file{border:1px solid #444b57;background:#242a33;color:inherit;border-radius:8px;padding:8px 11px;cursor:pointer}
+button:hover,.file:hover{background:#323a48}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#toggle{min-width:100px}
+#count{margin-left:auto}
+#frame{width:72px;margin-left:4px;padding:6px;border:1px solid #444b57;border-radius:6px;background:#101216;color:inherit}
+.track{position:relative;margin:14px 7px 0}
+#seek{display:block;width:calc(100% + 16px);height:22px;margin:0 -8px;cursor:pointer;accent-color:var(--gold)}
+#pins{position:relative;height:var(--pin-height,22px)}
+.pin{position:absolute;top:3px;transform:translateX(-50%);padding:0;width:12px;height:12px;border:0;border-radius:50%;background:var(--red)}
+.pin:hover,.pin[aria-current="true"]{background:var(--red);outline:2px solid white;outline-offset:2px}
+.ticks{position:relative;height:14px;color:var(--muted);font:11px ui-monospace,monospace} .ticks span{position:absolute;transform:translateX(-50%)} .ticks span:first-child,.ticks span:last-child{transform:none} .ticks span:last-child{right:0} @media(max-width:550px){.ticks span:nth-child(5){visibility:hidden}}
+#status{margin-top:11px;color:var(--muted);min-height:1.35em;font-size:13px}
+#status.flag{color:#ffabb2}
+.review{padding:16px} @media(min-width:851px){.player{position:sticky;top:14px}}
+.review header{margin-bottom:12px}
+#issues{display:grid;gap:8px}
+.issue{overflow:hidden;border:1px solid #444b57;border-left:3px solid var(--red);border-radius:8px;background:#242a33} .issue-jump{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:9px 10px;background:transparent} .frame-links{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 9px} .frame-links button{font:12px ui-monospace,monospace;color:#ffabb2;padding:4px 6px} .frame-links button[aria-current="true"]{background:var(--red);color:#171217}
+.issue[aria-current="true"]{border-color:var(--red);background:#332328}
+.issue small{display:block;color:#ffabb2;font-size:12px;margin-bottom:4px}
+.issue strong{font-size:14px}
+.issue span{display:block;font-size:13px;color:#cbd1db;margin-top:3px;line-height:1.35}
+.file,#version{font-size:13px}
+.file:focus-within{outline:2px solid var(--gold)}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+#load{color:#ffabb2;margin-bottom:12px;font-size:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Revue Kling</h1><p class="meta">44,625 s · 24 i/s · 1 071 images</p></div>
+<div class="row"><button id="version" type="button" aria-pressed="false">Voir la V2</button><label class="file">Ouvrir le MP4<input id="file" type="file" accept="video/mp4,.mp4"></label></div>
+</header>
+<p id="load" role="status" hidden></p>
+<div class="layout">
+<section class="player" aria-label="Lecteur image par image">
+<video id="video" playsinline preload="auto" aria-label="Vidéo à vérifier" src="../../../Downloads/hf_20261222_094304_736dc4a3-8cb4-4788-9bcb-26afd15ffc12.mp4"></video>
+<div class="controls">
+<div class="row">
+<button id="toggle" type="button">Lire</button>
+<button id="prev" type="button" aria-label="Image précédente">← 1</button>
+<button id="next" type="button" aria-label="Image suivante">1 →</button>
+<label class="meta">Image <input id="frame" type="number" min="0" max="1070" value="0" aria-label="Numéro d’image, à partir de zéro"></label>
+<output class="meta" id="count">00:00.000</output>
+</div>
+<div class="track">
+<input id="seek" type="range" min="0" max="1070" value="0" aria-label="Position dans la vidéo">
+<div id="pins" aria-label="Repères rouges"></div>
+<div class="ticks" aria-hidden="true"><span>0 s</span><span style="left:22.43%">10 s</span><span style="left:44.86%">20 s</span><span style="left:67.29%">30 s</span><span style="left:89.72%">40 s</span><span>44,625 s</span></div>
+</div>
+<p id="status">← / → image par image · Maj + ← / → 10 images · Espace lecture / pause</p>
+</div>
+</section>
+<aside class="review">
+<header><h2>Défauts repérés</h2><small id="issueCount"></small></header>
+<div id="issues"></div>
+</aside>
+</div>
+</main>
+<script>
+const defects = [
+  { start: 18, end: 20, focus: 19, title: 'Silhouette qui se dédouble au passage caméra', note: 'À 18–19, un contour orange supplémentaire apparaît sous l’aile à gauche de l’image, près du bras. À 20, ce raccord se fragmente dans les éclaboussures.' },
+  { start: 56, end: 56, focus: 56, title: 'Contours des mains qui se dispersent', note: 'Les deux mains perdent brièvement leur contour. Des taches orange et brunes flottent autour des doigts, bien au-dessus de l’eau.' },
+  { start: 63, end: 65, focus: 64, title: 'Membrane de l’aile morcelée', note: 'À l’entrée du tube, le bord vert de l’aile se casse en pointes et en lambeaux orange. Il reprend un contour plus net à 66.' },
+  { start: 88, end: 91, focus: 90, title: 'Patte et encolure confondues', note: 'Dans le tube, les contours de la patte au premier plan se fondent dans le cou avant que la flamme ne masque la zone.' },
+  { start: 104, end: 108, focus: 105, title: 'Contours empilés sous le cou', note: 'Pendant la rotation dans le tube, des formes orange et vert sombre s’empilent sous l’encolure, en bas à droite, juste avant le flash noir et blanc.' },
+  { start: 431, end: 432, focus: 431, title: 'Doigts effacés en plein vol', note: 'Au bout du bras à droite de l’image, les griffes distinctes de 430 se fondent dans une tache orange avant le changement de plan.' },
+  { start: 475, end: 476, focus: 475, title: 'Profil qui se froisse', note: 'Le contour net de la joue et du museau se couvre brusquement de petits traits et d’aplats superposés au passage d’une graine.' },
+  { start: 491, end: 492, focus: 491, title: 'Museau qui se désagrège', note: 'Après l’impact, le bord du museau se fragmente en taches orangées. À l’image 493, il reprend un contour net en une seule pose.' },
+  { start: 499, end: 500, focus: 499, title: 'Ventre dédoublé', note: 'Deux aplats crème apparaissent sur le torse pendant la vrille. Celui de droite disparaît dès l’image 501.' },
+  { start: 501, end: 504, focus: 503, title: 'Bras et mâchoire fusionnés', note: 'Sous la bouche, le bras se raccorde au cou et à la mâchoire en formant une boucle. La pose suivante redonne un contour distinct au bras.' },
+  { start: 610, end: 613, focus: 612, title: 'Main mêlée aux contours de la tête', note: 'Pendant la bascule, les griffes du bras au premier plan se superposent au profil. À 612, elles semblent sortir du dessus du museau.' },
+  { start: 623, end: 624, focus: 623, title: 'Liane qui bave sur la patte', note: 'Le contour de la liane se dédouble et laisse des traînées vertes sur la cheville et entre les griffes avant que la boucle se referme.' },
+  { start: 628, end: 629, focus: 628, title: 'Griffes au contour instable', note: 'Au serrage de la liane, les griffes proches de la caméra perdent leur pointe, puis une pointe supplémentaire apparaît brièvement sous le pied.' },
+  { start: 647, end: 648, focus: 647, title: 'Ailes dédoublées pendant la chute', note: 'À 647, deux contours d’aile restent visibles pendant la bascule. À 648, le raccord entre l’aile, la tête et le cou se resserre en pointe.' },
+  { start: 810, end: 813, focus: 812, title: 'Bras accroché au bord de l’aile', note: 'En sortant de l’eau, la main à gauche de l’image se confond avec le bord orange de l’aile. Le bras forme une boucle à cet endroit.' },
+  { start: 1018, end: 1019, focus: 1018, title: 'Toboggan déformé derrière les lianes', note: 'En haut à gauche, le tube transparent se gonfle en une masse arrondie pendant deux images, puis son tracé redevient lisible derrière les lianes.' }
+];
+const fps = 24;
+const last = 1070;
+const byId = id => document.getElementById(id);
+const video = byId('video');
+const originalVideo = video.getAttribute('src');
+const cleanedVideo = 'Videos/Crown Rips - Cleanup Kling V2.mp4';
+const version = byId('version');
+const slider = byId('seek');
+const field = byId('frame');
+const status = byId('status');
+const help = status.textContent;
+let current = 0;
+let uploadUrl;
+const buttons = [];
+const timecode = frame => {
+  const ms = Math.round(frame * 1000 / fps);
+  return [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60].map(n => String(n).padStart(2, '0')).join(':') + '.' + String(ms % 1000).padStart(3, '0');
+};
+function render(index) {
+  current = index;
+  slider.value = index;
+  if (document.activeElement !== field) field.value = index;
+  byId('count').textContent = timecode(index);
+  const detected = defects.find(item => index >= item.start && index <= item.end);
+  status.textContent = detected ? detected.title + ' · images ' + detected.start + '–' + detected.end : help;
+  status.classList.toggle('flag', Boolean(detected));
+  for (const {item, pin, card, frameLinks} of buttons) {
+    pin.setAttribute('aria-current', item === detected);
+    card.setAttribute('aria-current', item === detected);
+    for (const link of frameLinks.children) link.setAttribute('aria-current', Number(link.textContent) === index);
+  }
+}
+function goTo(index) {
+  if (!Number.isFinite(index)) return;
+  video.pause();
+  render(Math.max(0, Math.min(last, Math.round(index))));
+  if (video.readyState >= 1) video.currentTime = (current + 0.5) / fps;
+}
+async function togglePlayback() {
+  if (!video.paused) { video.pause(); return; }
+  if (video.ended) goTo(0);
+  try { await video.play(); }
+  catch { if (video.error) showFileError(); }
+}
+function updateVersion(cleaned) {
+  version.setAttribute('aria-pressed', cleaned);
+  version.textContent = cleaned ? 'Voir l’original' : 'Voir la V2';
+}
+version.addEventListener('click', () => {
+  const cleaned = version.getAttribute('aria-pressed') !== 'true';
+  video.pause();
+  updateVersion(cleaned);
+  video.src = cleaned ? cleanedVideo : originalVideo;
+});
+function showFileError() {
+  byId('load').textContent = 'Le lecteur ne trouve pas la vidéo. Sélectionne le fichier source avec « Ouvrir le MP4 ».';
+  byId('load').hidden = false;
+}
+const laneEnds = [];
+for (const item of defects) {
+  const pin = document.createElement('button');
+  pin.type = 'button';
+  pin.className = 'pin';
+  pin.style.left = item.focus / last * 100 + '%';
+  let lane = laneEnds.findIndex(previous => item.focus - previous >= 60);
+  if (lane === -1) lane = laneEnds.length;
+  laneEnds[lane] = item.focus;
+  pin.style.top = (3 + lane * 16) + 'px';
+  pin.title = timecode(item.focus) + ' · ' + item.title;
+  pin.setAttribute('aria-label', pin.title);
+  const card = document.createElement('article');
+  card.className = 'issue';
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.className = 'issue-jump';
+  const position = document.createElement('small');
+  position.textContent = timecode(item.focus) + ' · images ' + item.start + '–' + item.end;
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+  const note = document.createElement('span');
+  note.textContent = item.note;
+  jump.append(position, title, note);
+  const frameLinks = document.createElement('div');
+  frameLinks.className = 'frame-links';
+  for (let index = item.start; index <= item.end; index++) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.textContent = index;
+    link.setAttribute('aria-label', 'Aller à l’image ' + index);
+    link.addEventListener('click', () => goTo(index));
+    frameLinks.append(link);
+  }
+  card.append(jump, frameLinks);
+  for (const button of [pin, jump]) button.addEventListener('click', () => goTo(item.focus));
+  byId('pins').append(pin);
+  byId('issues').append(card);
+  buttons.push({item, pin, card, frameLinks});
+}
+byId('pins').style.setProperty('--pin-height', (6 + laneEnds.length * 16) + 'px');
+const markedCount = defects.reduce((count, item) => count + item.end - item.start + 1, 0);
+byId('issueCount').textContent = defects.length + ' repères · ' + markedCount + ' images';
+byId('toggle').addEventListener('click', togglePlayback);
+video.addEventListener('click', togglePlayback);
+video.addEventListener('play', () => byId('toggle').textContent = 'Pause');
+video.addEventListener('pause', () => byId('toggle').textContent = 'Lire');
+video.addEventListener('ended', () => { byId('toggle').textContent = 'Lire'; render(last); });
+video.addEventListener('loadedmetadata', () => { byId('load').hidden = true; goTo(current); });
+video.addEventListener('error', showFileError);
+if (video.error) showFileError();
+function followPlayback() {
+  if (!video.paused) render(Math.min(last, Math.floor(video.currentTime * fps)));
+  requestAnimationFrame(followPlayback);
+}
+requestAnimationFrame(followPlayback);
+slider.addEventListener('input', () => goTo(Number(slider.value)));
+byId('prev').addEventListener('click', () => goTo(current - 1));
+byId('next').addEventListener('click', () => goTo(current + 1));
+field.addEventListener('change', () => { goTo(field.valueAsNumber); field.value = current; });
+field.addEventListener('keydown', event => { if (event.key === 'Enter') field.blur(); });
+byId('file').addEventListener('change', event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (uploadUrl) URL.revokeObjectURL(uploadUrl);
+  uploadUrl = URL.createObjectURL(file);
+  updateVersion(false);
+  video.src = uploadUrl;
+});
+document.addEventListener('keydown', event => {
+  if (event.target.matches('input, textarea, select')) return;
+  const direction = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+  if (direction) {
+    event.preventDefault();
+    goTo(current + direction * (event.shiftKey ? 10 : 1));
+  }
+  if (event.code === 'Space' && !event.target.matches('button')) {
+    event.preventDefault();
+    togglePlayback();
+  }
+});
+render(0);
+</script>
+</body>
+</html>
+
+
+
+
+
